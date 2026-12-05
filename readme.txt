@@ -2,8 +2,8 @@
 Contributors: Alphawolf
 Donate link: https://www.schloebe.de/donate/
 Tags: wp-admin, post, page, media, id
-Requires at least: 3.0
-Tested up to: 7.1
+Requires at least: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: trunk
 License: GPLv2 or later
@@ -16,10 +16,6 @@ What this plugin does is to reveal most removed IDs on admin pages, as it was in
 With WordPress 2.5 being released, the IDs on all admin pages have been removed as it is. Propably due to the fact that the common user dont need them. However, for advanced WordPress Users/ developers those IDs were quite interesting for some plugins or template tags.
 
 What this plugin does is to reveal most removed entry IDs on admin pages, showing the entry IDs, as it was in versions prior to 2.5
-
-**Features:**
-
-* Sortable columns for WP 3.1 or higher
 
 [Developer on X](https://x.com/wpseek "Developer on X") [Developer on Bluesky](https://bsky.app/profile/cyberblitzbirne.bsky.social "Developer on Bluesky")
 
@@ -54,6 +50,10 @@ None.
 1. Installation finished.
 
 == Changelog ==
+
+= 1.6.4 =
+* Minimum required WordPress version is now 6.7
+* WordPress 7.2 compatibility
 
 = 1.6.3 =
 * WordPress 7.1 compatibility

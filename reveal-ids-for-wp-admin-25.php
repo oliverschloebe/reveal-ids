@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Reveal IDs
-Version: 1.6.3
+Version: 1.6.4
 Plugin URI: https://www.schloebe.de/wordpress/reveal-ids-for-wp-admin-25-plugin/
 Description: Reveals hidden IDs in Admin interface that have been removed with WordPress 2.5 (formerly known as Entry IDs in Manage Posts/Pages View for WP 2.5).
 Author: Oliver Schl&ouml;be
@@ -41,7 +41,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Define the plugin version
  */
-const RIDWPA_VERSION = "1.6.3";
+const RIDWPA_VERSION = "1.6.4";
 
 
 /**
@@ -104,10 +104,6 @@ class RevealIDsForWPAdmin {
  	* @author 		wordpress@schloebe.de
  	*/
 	public function init() {
-		if ( ! function_exists( 'add_action' ) ) {
-			return;
-		}
-
 		add_filter('manage_media_columns', array(&$this, 'column_add'));
 		add_action('manage_media_custom_column', array(&$this, 'column_value'), 10, 2);
 
@@ -121,8 +117,7 @@ class RevealIDsForWPAdmin {
 			if( isset($taxonomy) ) {
 				add_action("manage_edit-" . $taxonomy . "_columns", array(&$this, 'column_add'));
 				add_filter("manage_" . $taxonomy . "_custom_column", array(&$this, 'column_return_value'), 100, 3);
-				if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') )
-					add_filter("manage_edit-" . $taxonomy . "_sortable_columns", array(&$this, 'column_add_clean') );
+				add_filter("manage_edit-" . $taxonomy . "_sortable_columns", array(&$this, 'column_add_clean') );
 			}
 		}
 
@@ -130,28 +125,22 @@ class RevealIDsForWPAdmin {
 			if( isset($ptype) ) {
 				add_action("manage_edit-" . $ptype . "_columns", array(&$this, 'column_add'));
 				add_filter("manage_" . $ptype . "_posts_custom_column", array(&$this, 'column_value'), 100, 3);
-				if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') )
-					add_filter("manage_edit-" . $ptype . "_sortable_columns", array(&$this, 'column_add_clean') );
+				add_filter("manage_edit-" . $ptype . "_sortable_columns", array(&$this, 'column_add_clean') );
 			}
 		}
 
 		add_action('manage_users_columns', array(&$this, 'column_add'));
 		add_filter('manage_users_custom_column', array(&$this, 'column_return_value'), 100, 3);
-		if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
-			add_action('manage_users-network_columns', array(&$this, 'column_add'));
-			add_filter("manage_users_sortable_columns", array(&$this, 'column_add_clean') );
-			add_filter("manage_users-network_sortable_columns", array(&$this, 'column_add_clean') );
-		}
+		add_action('manage_users-network_columns', array(&$this, 'column_add'));
+		add_filter("manage_users_sortable_columns", array(&$this, 'column_add_clean') );
+		add_filter("manage_users-network_sortable_columns", array(&$this, 'column_add_clean') );
 
 		add_action('manage_edit-comments_columns', array(&$this, 'column_add'));
 		add_action('manage_comments_custom_column', array(&$this, 'column_value'), 100, 2);
-		if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') )
-			add_filter("manage_edit-comments_sortable_columns", array(&$this, 'column_add_clean') );
+		add_filter("manage_edit-comments_sortable_columns", array(&$this, 'column_add_clean') );
 
-		if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
-			add_action('manage_sites-network_columns', array(&$this, 'column_add'));
-			add_filter('manage_sites_custom_column', array(&$this, 'column_value'), 100, 3);
-		}
+		add_action('manage_sites-network_columns', array(&$this, 'column_add'));
+		add_filter('manage_sites_custom_column', array(&$this, 'column_value'), 100, 3);
 	}
 
 
@@ -212,7 +201,7 @@ class RevealIDsForWPAdmin {
  	* @since 		1.3.0
  	* @author 		wordpress@schloebe.de
  	*/
-	public function column_return_value($value, string $column_name, int $id) {
+	public function column_return_value(string $value, string $column_name, int $id) {
 		if ($column_name == 'ridwpaid') $value = $id;
 		return $value;
 	}
